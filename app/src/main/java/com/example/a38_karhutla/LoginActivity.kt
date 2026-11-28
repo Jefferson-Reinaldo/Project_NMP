@@ -56,6 +56,12 @@ class LoginActivity : AppCompatActivity() {
 
             performLogin(username, password)
         }
+
+        // Tombol Pindah ke RegisterActivity
+        binding.btnGoToRegister.setOnClickListener {
+            val intent = Intent(this, RegisterActivity::class.java)
+            startActivity(intent)
+        }
     }
 
     private fun checkSavedSession() {
