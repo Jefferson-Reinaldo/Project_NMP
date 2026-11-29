@@ -51,6 +51,11 @@ class AdminActivity : AppCompatActivity() {
     private fun setupToolbar() {
         binding.toolbarAdmin.setOnMenuItemClickListener { menuItem ->
             when (menuItem.itemId) {
+                R.id.menu_admin_categories -> {
+                    val intent = Intent(this, ManageCategoryActivity::class.java)
+                    startActivity(intent)
+                    true
+                }
                 R.id.menu_admin_logout -> {
                     confirmLogout()
                     true
