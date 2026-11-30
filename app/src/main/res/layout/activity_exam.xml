@@ -7,8 +7,10 @@
 
     <!-- Top AppBar Toolbar -->
     <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBarExam"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:background="?attr/colorPrimary">
 
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbarExam"
