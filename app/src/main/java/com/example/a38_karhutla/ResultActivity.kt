@@ -68,10 +68,16 @@ class ResultActivity : AppCompatActivity() {
 
     private fun handleHighScore() {
         val prefs = getSharedPreferences(LoginActivity.PREFS_NAME, Context.MODE_PRIVATE)
-        val currentHighScore = prefs.getInt("key_high_score", 0)
+        val currentUser = GlobalData.currentUser
+        val userKey = if (currentUser != null) "key_high_score_${currentUser.id}" else "key_high_score"
+        val currentHighScore = maxOf(prefs.getInt(userKey, 0), prefs.getInt("key_high_score", 0))
 
         if (score > currentHighScore) {
-            prefs.edit().putInt("key_high_score", score).apply()
+            val editor = prefs.edit().putInt("key_high_score", score)
+            if (currentUser != null) {
+                editor.putInt(userKey, score)
+            }
+            editor.apply()
             binding.txtHighScoreNotice.visibility = View.VISIBLE
         } else {
             binding.txtHighScoreNotice.visibility = View.GONE

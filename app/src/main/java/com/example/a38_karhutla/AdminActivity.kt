@@ -209,7 +209,13 @@ class AdminActivity : AppCompatActivity() {
             .setMessage("Keluar dari panel Admin?")
             .setPositiveButton("Keluar") { _, _ ->
                 val prefs = getSharedPreferences(LoginActivity.PREFS_NAME, Context.MODE_PRIVATE)
-                prefs.edit().clear().apply()
+                prefs.edit()
+                    .remove(LoginActivity.KEY_IS_LOGGED_IN)
+                    .remove(LoginActivity.KEY_USER_ID)
+                    .remove(LoginActivity.KEY_USERNAME)
+                    .remove(LoginActivity.KEY_NAME)
+                    .remove(LoginActivity.KEY_ROLE)
+                    .apply()
                 GlobalData.currentUser = null
 
                 val intent = Intent(this, LoginActivity::class.java).apply {
