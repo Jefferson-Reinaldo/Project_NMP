@@ -58,7 +58,7 @@ class AdminQuestionAdapter(
             holder.binding.imgAdminQuestionPreview.visibility = View.GONE
         }
 
-        // Listener Aksi Edit & Hapus
+        // Listener Edit & Hapus
         holder.binding.btnAdminEdit.setOnClickListener {
             onEditClick(question)
         }

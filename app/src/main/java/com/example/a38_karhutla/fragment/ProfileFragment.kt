@@ -64,14 +64,9 @@ class ProfileFragment : Fragment() {
     }
 
     private fun performLogout() {
-        // Hapus sesi login di SharedPreferences
         val prefs = requireContext().getSharedPreferences(LoginActivity.PREFS_NAME, Context.MODE_PRIVATE)
         prefs.edit().clear().apply()
-
-        // Reset singleton memori
         GlobalData.currentUser = null
-
-        // Kembali ke LoginActivity dan bersihkan backstack
         val intent = Intent(requireContext(), LoginActivity::class.java)
         intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         startActivity(intent)

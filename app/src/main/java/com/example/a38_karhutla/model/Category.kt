@@ -12,7 +12,7 @@ data class Category(
     val iconUrl: String
 ) : Parcelable {
     override fun toString(): String {
-        return name // Berguna saat digunakan di Spinner ArrayAdapter
+        return name
     }
 
     override fun describeContents(): Int {

@@ -45,7 +45,6 @@ class LeaderboardFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        // Refresh leaderboard saat kembali ke tab ini
         loadLeaderboard()
     }
 

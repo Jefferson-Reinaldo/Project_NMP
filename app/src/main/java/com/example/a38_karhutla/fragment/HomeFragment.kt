@@ -38,27 +38,21 @@ class HomeFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Set teks sapaan user
         val userName = GlobalData.currentUser?.name ?: "Peserta"
         binding.txtGreeting.text = "Halo, $userName!"
 
-        // Inisialisasi RecyclerView
         binding.rvCategories.layoutManager = LinearLayoutManager(requireContext())
         adapter = CategoryAdapter(categories) { selectedCategory ->
-            // Buka ExamActivity membawa objek Category terpilih via Intent putExtra
             val intent = Intent(requireContext(), ExamActivity::class.java)
             intent.putExtra(ExamActivity.EXTRA_CATEGORY, selectedCategory)
             startActivity(intent)
         }
         binding.rvCategories.adapter = adapter
-
-        // Memuat data kategori dari API backend
         loadCategories()
     }
 
     override fun onResume() {
         super.onResume()
-        // Muat ulang kategori jika data berubah
         loadCategories()
     }
 

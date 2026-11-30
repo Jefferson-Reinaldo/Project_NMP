@@ -46,7 +46,7 @@ class ResultActivity : AppCompatActivity() {
         handleHighScore()
         saveScoreToServer()
 
-        // Tombol Bagikan Skor (Implicit Intent ACTION_SEND + createChooser)
+        // Tombol Bagikan Skor
         binding.btnShareScore.setOnClickListener {
             shareScore()
         }
